@@ -5,6 +5,8 @@ import AddToPlanDialog from "../AddToPlanDialog/AddToPlanDialog.jsx";
 import FilterPanel from "../FilterPanel/FilterPanel.jsx";
 import RecipeCard from "../RecipeCard/RecipeCard.jsx";
 import RecipeDetail from "../RecipeDetail/RecipeDetail.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./RecipeBrowser.css";
 import QuickFilters from "../QuickFilters/QuickFilters.jsx";
 
@@ -20,7 +22,7 @@ function searchKey(filters, search, page) {
 // Search, filter, and page through recipes, open one to see its details,
 // and add recipes to a meal plan. Guests can browse everything; adding to
 // a plan asks them to log in first.
-function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
+function RecipeBrowser({ isLoggedIn, onLoginRequired, trail = [] }) {
   const [groups, setGroups] = useState([]);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [searchInput, setSearchInput] = useState(""); // what's typed
@@ -110,6 +112,7 @@ function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
       <>
         <RecipeDetail
           recipeId={selectedId}
+          trail={trail} // goes in front of "All recipes › [recipe]"
           onBack={() => setSelectedId(null)}
           onAddToPlan={handleAddToPlan}
         />
@@ -120,6 +123,8 @@ function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
 
   return (
     <section className="recipe-browser">
+      {/* hidden when trail is empty (reached from the nav bar) */}
+      <Breadcrumbs items={[...trail, { label: "All recipes" }]} />
       <h1 className="recipe-browser_title">All recipes</h1>
 
       <form
@@ -227,6 +232,7 @@ function RecipeBrowser({ isLoggedIn, onLoginRequired }) {
 RecipeBrowser.propTypes = {
   isLoggedIn: PropTypes.bool.isRequired,
   onLoginRequired: PropTypes.func.isRequired,
+  trail: PropTypes.arrayOf(crumbShape), // crumbs before this page
 };
 
 export default RecipeBrowser;

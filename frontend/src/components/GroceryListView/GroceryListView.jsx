@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { getGroceryList, updateGroceryList } from "../../api/groceryLists.js";
 import GroceryItem from "../GroceryItem/GroceryItem.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./GroceryListView.css";
 
 const EMPTY_FORM = { name: "", quantity: "" };
@@ -14,7 +16,7 @@ function sortByName(items) {
 }
 
 // One grocery list - rename, check off, edit and remove items, add custom items
-function GroceryListView({ listId, onBack }) {
+function GroceryListView({ listId, onBack, trail = [] }) {
   const [list, setList] = useState(null); // null while loading
   const [loadError, setLoadError] = useState("");
   const [name, setName] = useState(""); // rename field
@@ -105,9 +107,13 @@ function GroceryListView({ listId, onBack }) {
 
   return (
     <section className="grocery-list-view">
-      <button type="button" className="grocery-list-view_back" onClick={onBack}>
-        ← Back to grocery lists
-      </button>
+      <Breadcrumbs
+        items={[
+          ...trail, // e.g. Home, when opened from a homepage card
+          { label: "Grocery lists", onSelect: onBack },
+          { label: list?.name ?? "Grocery list" }, // saved name; updates after Rename
+        ]}
+      />
 
       {list === null && !loadError && (
         <p className="grocery-list-view_status">Loading list…</p>
@@ -215,6 +221,7 @@ function GroceryListView({ listId, onBack }) {
 GroceryListView.propTypes = {
   listId: PropTypes.string.isRequired,
   onBack: PropTypes.func.isRequired,
+  trail: PropTypes.arrayOf(crumbShape),
 };
 
 export default GroceryListView;

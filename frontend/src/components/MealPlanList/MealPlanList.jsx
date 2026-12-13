@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import {
   createMealPlan,
   deleteMealPlan,
@@ -6,10 +7,12 @@ import {
 } from "../../api/mealPlans.js";
 import { formatDate, upcomingMonday } from "../../utils/dates.js";
 import MealPlanner from "../MealPlanner/MealPlanner.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./MealPlanList.css";
 
 // The user's meal plans: create, open, and delete
-function MealPlanList() {
+function MealPlanList({ trail = [] }) {
   const [plans, setPlans] = useState(null); // null while loading
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0); // bump to reload the list
@@ -79,6 +82,7 @@ function MealPlanList() {
     return (
       <MealPlanner
         planId={selectedId}
+        trail={trail}
         onBack={() => {
           setSelectedId(null);
           reload(); // meal counts may have changed
@@ -89,6 +93,7 @@ function MealPlanList() {
 
   return (
     <section className="meal-plan-list">
+      <Breadcrumbs items={[...trail, { label: "Meal plans" }]} />
       <h1 className="meal-plan-list_title">Meal plans</h1>
 
       <form className="meal-plan-list_form" onSubmit={handleCreate}>
@@ -170,5 +175,7 @@ function MealPlanList() {
   );
 }
 
-MealPlanList.propTypes = {};
+MealPlanList.propTypes = {
+  trail: PropTypes.arrayOf(crumbShape),
+};
 export default MealPlanList;

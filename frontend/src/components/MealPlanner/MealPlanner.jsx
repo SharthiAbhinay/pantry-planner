@@ -10,9 +10,10 @@ import { addDays, formatDate, toDateInput } from "../../utils/dates.js";
 import "./MealPlanner.css";
 import ReuseSuggestions from "../ReuseSuggestions/ReuseSuggestions.jsx";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 
 // One meal plan as a weekly grid: edit the name and week, remove meals
-function MealPlanner({ planId, onBack }) {
+function MealPlanner({ planId, onBack, trail = [] }) {
   const [response, setResponse] = useState({
     id: null,
     plan: null,
@@ -88,6 +89,7 @@ function MealPlanner({ planId, onBack }) {
     <section className="meal-planner">
       <Breadcrumbs
         items={[
+          ...trail,
           { label: "Meal plans", onSelect: onBack },
           { label: plan?.name ?? "Meal plan" },
         ]}
@@ -212,6 +214,7 @@ function MealPlanner({ planId, onBack }) {
 MealPlanner.propTypes = {
   planId: PropTypes.string.isRequired,
   onBack: PropTypes.func.isRequired,
+  trail: PropTypes.arrayOf(crumbShape),
 };
 
 export default MealPlanner;

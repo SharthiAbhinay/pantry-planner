@@ -3,10 +3,18 @@ import PropTypes from "prop-types";
 import { getRecipe } from "../../api/recipes.js";
 import { plural, titleCase } from "../../utils/text.js";
 import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./RecipeDetail.css";
 
-// One recipe with its ingredients and steps
-function RecipeDetail({ recipeId, onBack, onAddToPlan, backLabel = "All recipes" }) {
+// One recipe with its ingredients and steps.
+// trail = crumbs from the parent page, shown before its own
+function RecipeDetail({
+  recipeId,
+  onBack,
+  onAddToPlan,
+  backLabel = "All recipes",
+  trail = [],
+}) {
   const [response, setResponse] = useState({
     id: null,
     recipe: null,
@@ -39,6 +47,7 @@ function RecipeDetail({ recipeId, onBack, onAddToPlan, backLabel = "All recipes"
     <article className="recipe-detail">
       <Breadcrumbs
         items={[
+          ...trail,
           { label: backLabel, onSelect: onBack },
           { label: recipe ? titleCase(recipe.name) : "Recipe" },
         ]}
@@ -110,6 +119,7 @@ RecipeDetail.propTypes = {
   onBack: PropTypes.func.isRequired,
   onAddToPlan: PropTypes.func,
   backLabel: PropTypes.string,
+  trail: PropTypes.arrayOf(crumbShape),
 };
 
 export default RecipeDetail;

@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import { getFilterGroups } from "../../api/recipes.js";
 import { searchPantry } from "../../api/pantry.js";
 import AddToPlanDialog from "../AddToPlanDialog/AddToPlanDialog.jsx";
 import FilterPanel from "../FilterPanel/FilterPanel.jsx";
 import RecipeCard from "../RecipeCard/RecipeCard.jsx";
 import RecipeDetail from "../RecipeDetail/RecipeDetail.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./PantrySearch.css";
 
 const EMPTY_FILTERS = { tags: [], maxMinutes: null, maxSteps: null };
@@ -12,9 +15,10 @@ const MISSING_OPTIONS = [0, 1, 2, 3, 5]; // options for "missing at most"
 const DEFAULT_MAX_MISSING = 3; // matches backend
 const RESULT_LIMIT = 50; // max results returned by backend
 
-// No props - the component loads its own data from the API
-// no import due to eslint error
-PantrySearch.propTypes = {};
+// Loads its own data; trail = crumbs before this page
+PantrySearch.propTypes = {
+  trail: PropTypes.arrayOf(crumbShape),
+};
 
 // One string per search, to checj if the results on screen
 // match the current filters
@@ -35,7 +39,7 @@ function countText(loading, count) {
 
 // Recipes ranked by pantry coverage of ingredients, with filters,
 // a cap on missing ingredients, and detail view + add-to-plan flow
-function PantrySearch() {
+function PantrySearch({ trail = [] }) {
   const [groups, setGroups] = useState([]); // filter groups from the API
   const [groupsError, setGroupsError] = useState(""); // filter load failure
   const [filters, setFilters] = useState(EMPTY_FILTERS); // tags/time/steps
@@ -102,6 +106,7 @@ function PantrySearch() {
         <RecipeDetail
           recipeId={selectedId}
           backLabel="Recipes from pantry"
+          trail={trail}
           onBack={() => setSelectedId(null)}
           onAddToPlan={setRecipeToAdd}
         />
@@ -112,6 +117,7 @@ function PantrySearch() {
 
   return (
     <section className="pantry-search">
+      <Breadcrumbs items={[...trail, { label: "Recipes from pantry" }]} />
       <h1 className="pantry-search_title">Recipes from pantry</h1>
       <p className="pantry-search_intro">
         Recipes with the fewest missing ingredients come first. Among equals,

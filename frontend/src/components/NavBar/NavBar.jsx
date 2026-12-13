@@ -70,7 +70,7 @@ function NavMenu({ menu, currentView, onNavigate }) {
           focusable="false"
         >
           <path
-            d="M3 4.5 6 7.5 9 4.5" 
+            d="M3 4.5 6 7.5 9 4.5"
             fill="none"
             stroke="currentColor" // follows the button's text color
             strokeWidth="1.6"

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import {
   addPantryItem,
   deletePantryItem,
@@ -7,11 +8,14 @@ import {
 } from "../../api/pantry.js";
 import { SOON_DAYS, expiryStatus } from "../../utils/expiry.js";
 import PantryItem from "../PantryItem/PantryItem.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./PantryManager.css";
 
-// No props - the component loads its own data from the API
-// no import due to eslint error
-PantryManager.propTypes = {};
+// Loads its own data; trail = crumbs before this page
+PantryManager.propTypes = {
+  trail: PropTypes.arrayOf(crumbShape),
+};
 
 const EMPTY_FORM = { name: "", quantity: "", useBy: "" }; // blank add form
 
@@ -37,7 +41,7 @@ function expirySummary(expired, soon) {
 }
 
 // The user's pantry - list items, add new ones, and flag expiring or expired items
-function PantryManager() {
+function PantryManager({ trail = [] }) {
   const [items, setItems] = useState(null); // null while loading
   const [loadError, setLoadError] = useState("");
   const [form, setForm] = useState(EMPTY_FORM); // add-form fields
@@ -107,6 +111,7 @@ function PantryManager() {
 
   return (
     <section className="pantry-manager">
+      <Breadcrumbs items={[...trail, { label: "Pantry" }]} />
       <h1 className="pantry-manager_title">Pantry</h1>
 
       <form className="pantry-manager_form" onSubmit={handleAdd}>
@@ -163,8 +168,8 @@ function PantryManager() {
 
       {items?.length === 0 && (
         <p className="pantry-manager_empty">
-          Your pantry is empty. Add what you have on hand, then open Recipes from pantry to see what
-          you can make.
+          Your pantry is empty. Add what you have on hand, then open Recipes
+          from pantry to see what you can make.
         </p>
       )}
 

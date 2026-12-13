@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import {
   createGroceryList,
   deleteGroceryList,
@@ -7,11 +8,14 @@ import {
 import { getMealPlans } from "../../api/mealPlans.js";
 import { formatDate } from "../../utils/dates.js";
 import GroceryListView from "../GroceryListView/GroceryListView.jsx";
+import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
+import { crumbShape } from "../Breadcrumbs/crumbShape.js";
 import "./GroceryListIndex.css";
 
-// No props - the component loads its own data from the API
-// no import due to eslint error
-GroceryListIndex.propTypes = {};
+// Loads its own data; trail = crumbs before this page
+GroceryListIndex.propTypes = {
+  trail: PropTypes.arrayOf(crumbShape),
+};
 
 // Show a creation timestamp as a date in the user's time zone
 // iso = createdAt from the API
@@ -20,7 +24,7 @@ function formatCreated(iso) {
 }
 
 // The user's grocery lists - generate one from a meal plan, open, and delete
-function GroceryListIndex() {
+function GroceryListIndex({ trail = [] }) {
   const [lists, setLists] = useState(null);
   const [plans, setPlans] = useState(null);
   const [loadError, setLoadError] = useState("");
@@ -88,6 +92,7 @@ function GroceryListIndex() {
     return (
       <GroceryListView
         listId={selectedId}
+        trail={trail}
         onBack={() => {
           setSelectedId(null);
           setReloadKey((key) => key + 1);
@@ -101,6 +106,7 @@ function GroceryListIndex() {
 
   return (
     <section className="grocery-list-index">
+      <Breadcrumbs items={[...trail, { label: "Grocery lists" }]} />
       <h1 className="grocery-list-index_title">Grocery lists</h1>
 
       <form className="grocery-list-index_form" onSubmit={handleCreate}>

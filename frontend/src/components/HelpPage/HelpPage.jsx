@@ -125,7 +125,7 @@ function HelpPage() {
       <HelpSection id="help-recipes">
         <ol className="help-page_steps">
           <li>
-            Open <strong>All Recipes</strong>. Type part of a recipe name under{" "}
+            Open <strong>All recipes</strong>. Type part of a recipe name under{" "}
             <strong>Search by name</strong> and choose <strong>Search</strong>,
             or page through all recipes with <strong>Previous</strong> and{" "}
             <strong>Next</strong>.
@@ -138,8 +138,8 @@ function HelpPage() {
           </li>
           <li>
             Select a recipe’s name to see its ingredients and steps.{" "}
-            <strong>All recipes</strong> at the top returns you to the same results,
-            with your filters still set.
+            <strong>All recipes</strong> at the top returns you to the same
+            results, with your filters still set.
           </li>
           <li>
             Choose <strong>Add to plan</strong> on a recipe card or recipe page
@@ -152,9 +152,9 @@ function HelpPage() {
       <HelpSection id="help-cook">
         <ol className="help-page_steps">
           <li>
-            Open <strong>Recipes from pantry</strong>. Recipes missing the fewest
-            ingredients come first. Each card lists what’s missing, or says you
-            have everything.
+            Open <strong>Recipes from pantry</strong>. Recipes missing the
+            fewest ingredients come first. Each card lists what’s missing, or
+            says you have everything.
           </li>
           <li>
             Change <strong>Missing ingredients, at most</strong> to allow more
@@ -166,7 +166,8 @@ function HelpPage() {
           </li>
           <li>
             Open a recipe or choose <strong>Add to plan</strong>, as on Recipes.{" "}
-            <strong>Recipes from pantry</strong> at the top returns you to these results.
+            <strong>Recipes from pantry</strong> at the top returns you to these
+            results.
           </li>
         </ol>
       </HelpSection>
@@ -221,7 +222,7 @@ function HelpPage() {
           </li>
           <li>
             <strong>Rename</strong> changes the list’s name, and{" "}
-            <strong>Back to grocery lists</strong> returns to all your lists.
+            <strong>Grocery lists</strong> at the top returns to all your lists.
           </li>
         </ol>
         <p className="help-page_note">

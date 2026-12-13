@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { getCurrentUser, logout } from "../../api/auth.js";
 import AuthForm from "../AuthForm/AuthForm.jsx";
 import NavBar from "../NavBar/NavBar.jsx";
@@ -23,7 +23,11 @@ const VIEWS = [
     label: "Recipes", // step 3
     items: [
       { id: "recipes", label: "All recipes", requiresLogin: false }, // option A
-      { id: "pantry-search", label: "Recipes from pantry", requiresLogin: true }, // option B
+      {
+        id: "pantry-search",
+        label: "Recipes from pantry",
+        requiresLogin: true,
+      }, // option B
     ],
   },
   { id: "grocery", label: "Grocery lists", requiresLogin: true }, // step 4
@@ -43,6 +47,12 @@ function App() {
   const [afterLogin, setAfterLogin] = useState(null);
   const [loginReason, setLoginReason] = useState(DEFAULT_TAGLINE);
   const [error, setError] = useState("");
+  // View whose in-page button brought the user here (only "home" for now);
+  // null after a nav bar or breadcrumb click, which means no trail
+  const [cameFrom, setCameFrom] = useState(null);
+  // Bumped on every navigate so the page remounts on its list view,
+  // even when the user clicks the nav link for the screen they're on
+  const [navKey, setNavKey] = useState(0);
 
   // On first load, check whether the browser already has a login session
   useEffect(() => {
@@ -60,9 +70,13 @@ function App() {
     setView("login");
   }
 
-  // Guests who open a member-only screen are asked to log in first,
-  // then taken straight to that screen
-  function navigate(viewId) {
+  // Go to a screen. `from` is the view whose in-page button was clicked,
+  // which becomes the first breadcrumb; nav bar and breadcrumb clicks pass
+  // nothing, which clears the trail. Guests who open a member-only screen
+  // are asked to log in first, then taken straight to that screen.
+  function navigate(viewId, from = null) {
+    setCameFrom(from); // set before the login check, so it survives the login detour
+    setNavKey((key) => key + 1); // remount the page, even if it's the current one
     const target = ALL_VIEWS.find((v) => v.id === viewId); // includes menu items
     if (target?.requiresLogin && !user) {
       showLogin(
@@ -99,6 +113,13 @@ function App() {
     }
   }
 
+  // Crumbs before the current page: a link back to where the user came from,
+  // or none after a nav bar click
+  const origin = ALL_VIEWS.find((v) => v.id === cameFrom);
+  const trail = origin
+    ? [{ label: origin.label, onSelect: () => navigate(origin.id) }] // clicking it clears the trail
+    : [];
+
   function renderView() {
     const isLoggedIn = Boolean(user);
 
@@ -114,24 +135,33 @@ function App() {
       );
     }
     if (view === "home") {
-      return <HomePage isLoggedIn={isLoggedIn} onNavigate={navigate} />;
+      return (
+        <HomePage
+          isLoggedIn={isLoggedIn}
+          onNavigate={(viewId) => navigate(viewId, "home")} // cards record Home as the origin
+        />
+      );
     }
     if (view === "recipes") {
       return (
-        <RecipeBrowser isLoggedIn={isLoggedIn} onLoginRequired={requireLogin} />
+        <RecipeBrowser
+          isLoggedIn={isLoggedIn}
+          onLoginRequired={requireLogin}
+          trail={trail}
+        />
       );
     }
     if (view === "plans") {
-      return <MealPlanList />;
+      return <MealPlanList trail={trail} />;
     }
     if (view === "pantry") {
-      return <PantryManager />;
+      return <PantryManager trail={trail} />;
     }
     if (view === "pantry-search") {
-      return <PantrySearch />;
+      return <PantrySearch trail={trail} />;
     }
     if (view === "grocery") {
-      return <GroceryListIndex />;
+      return <GroceryListIndex trail={trail} />;
     }
     if (view === "help") {
       return <HelpPage />;
@@ -163,7 +193,8 @@ function App() {
             {error}
           </p>
         )}
-        {renderView()}
+        {/* new key on each navigate -> page remounts and opens on its list view */}
+        <Fragment key={navKey}>{renderView()}</Fragment>
       </main>
     </>
   );
