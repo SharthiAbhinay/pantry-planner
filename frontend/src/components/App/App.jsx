@@ -11,15 +11,16 @@ import PantrySearch from "../PantrySearch/PantrySearch.jsx";
 import GroceryListIndex from "../GroceryListIndex/GroceryListIndex.jsx";
 import HelpPage from "../HelpPage/HelpPage.jsx";
 
-// The screens in the nav, in order. Guests can open the ones that don't
-// require login; the rest send them to log in first.
+// The screens in the nav, in the same order as the home page flow.
+// Guests can open the ones that don't require login; the rest send them
+// to log in first.
 const VIEWS = [
   { id: "home", label: "Home", requiresLogin: false },
-  { id: "recipes", label: "All recipes", requiresLogin: false },
-  { id: "plans", label: "Meal plans", requiresLogin: true },
-  { id: "pantry", label: "Pantry", requiresLogin: true },
-  { id: "pantry-search", label: "Cook from pantry", requiresLogin: true },
-  { id: "grocery", label: "Grocery lists", requiresLogin: true },
+  { id: "pantry", label: "Pantry", requiresLogin: true }, // step 1
+  { id: "plans", label: "Meal plans", requiresLogin: true }, // step 2
+  { id: "recipes", label: "All recipes", requiresLogin: false }, // step 3, option A
+  { id: "pantry-search", label: "Recipes from pantry", requiresLogin: true }, // step 3, option B
+  { id: "grocery", label: "Grocery lists", requiresLogin: true }, // step 4
   { id: "help", label: "How to use", requiresLogin: false },
 ];
 

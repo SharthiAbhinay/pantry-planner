@@ -111,7 +111,7 @@ function PantrySearch() {
 
   return (
     <section className="pantry-search">
-      <h1 className="pantry-search_title">Cook from pantry</h1>
+      <h1 className="pantry-search_title">Recipes from pantry</h1>
       <p className="pantry-search_intro">
         Recipes with the fewest missing ingredients come first. Among equals,
         recipes that use items expiring soon rank higher. Salt, pepper, water
@@ -161,7 +161,8 @@ function PantrySearch() {
             </p>
           )}
 
-          <ul className="pantry-search_grid">
+          {/* one recipe per row, matching All recipes */}
+          <ul className="pantry-search_list">
             {results.map((recipe) => (
               <li key={recipe._id}>
                 {recipe.expiringUsed > 0 && (
@@ -172,6 +173,7 @@ function PantrySearch() {
                 )}
                 <RecipeCard
                   recipe={recipe}
+                  variant="row" // same row layout as All recipes
                   onSelect={setSelectedId}
                   onAddToPlan={setRecipeToAdd}
                   missingIngredients={recipe.missing}

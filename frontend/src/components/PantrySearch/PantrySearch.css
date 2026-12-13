@@ -5,7 +5,6 @@
 
 /* Muted line under the heading explaining how results are ranked */
 .pantry-search_intro {
-  max-width: 42rem;
   margin: 0 0 1.25rem;
   color: #5c5c55;
 }
@@ -66,25 +65,20 @@
   font-weight: 600;
 }
 
-/* Responsive card grid */
-.pantry-search_grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: 1rem;
+/* One recipe per row, same spacing as All recipes */
+.pantry-search_list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Expiring note stacked above grid item card */
-.pantry-search_grid > li {
+/* Expiring tab sits directly on top of its row */
+.pantry-search_list > li {
   display: flex;
   flex-direction: column;
-}
-
-/* stretch cards in the same row to the same height */
-.pantry-search_grid > li > article {
-  flex: 1;
 }
 
 /* Amber "Uses N items expiring soon" tab at the top of the card */
