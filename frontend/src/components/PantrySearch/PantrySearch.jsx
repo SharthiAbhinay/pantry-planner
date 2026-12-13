@@ -101,6 +101,7 @@ function PantrySearch() {
       <>
         <RecipeDetail
           recipeId={selectedId}
+          backLabel="Recipes from pantry"
           onBack={() => setSelectedId(null)}
           onAddToPlan={setRecipeToAdd}
         />

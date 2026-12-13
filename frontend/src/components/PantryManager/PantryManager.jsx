@@ -163,8 +163,8 @@ function PantryManager() {
 
       {items?.length === 0 && (
         <p className="pantry-manager_empty">
-          Your pantry is empty. Add what you have on hand, then use Cook from
-          pantry to find recipes that use it.
+          Your pantry is empty. Add what you have on hand, then open Recipes from pantry to see what
+          you can make.
         </p>
       )}
 

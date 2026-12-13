@@ -5,14 +5,14 @@ import "./HelpPage.css";
 // No props - static instructions page
 HelpPage.propTypes = {};
 
-// Page sections in order
+// Page sections in order, following the home page flow
 const SECTIONS = [
-  { id: "help-recipes", title: "Find recipes" },
-  { id: "help-plans", title: "Plan your week" },
-  { id: "help-pantry", title: "Your pantry" },
-  { id: "help-cook", title: "Cook from pantry" },
-  { id: "help-use-up", title: "Use up ingredients" },
-  { id: "help-grocery", title: "Grocery lists" },
+  { id: "help-pantry", title: "Stock your pantry" }, // step 1
+  { id: "help-plans", title: "Start a meal plan" }, // step 2
+  { id: "help-recipes", title: "Browse all recipes" }, // step 3, option A
+  { id: "help-cook", title: "Recipes from your pantry" }, // step 3, option B
+  { id: "help-use-up", title: "Use up ingredients" }, // waste-saving features
+  { id: "help-grocery", title: "Make your grocery list" }, // step 4
   { id: "help-data", title: "About the data" },
 ];
 
@@ -50,8 +50,8 @@ function HelpPage() {
       <h1 className="help-page_title">How to use Pantry Planner</h1>
       <p className="help-page_intro">
         Pantry Planner helps you plan a week of meals around what you already
-        have. Keep your pantry up to date, find recipes that use it, plan your
-        week, then generate a grocery list of only what’s missing.
+        have. Stock your pantry, start a meal plan, fill it with recipes, then
+        generate a grocery list of only what’s missing.
       </p>
 
       {/* in-page links, one per section */}
@@ -68,31 +68,28 @@ function HelpPage() {
         </ul>
       </nav>
 
-      {/* Recipes screen */}
-      <HelpSection id="help-recipes">
+      {/* Pantry screen */}
+      <HelpSection id="help-pantry">
         <ol className="help-page_steps">
           <li>
-            Open <strong>Recipes</strong>. Type part of a recipe name under{" "}
-            <strong>Search by name</strong> and choose <strong>Search</strong>,
-            or page through all recipes with <strong>Previous</strong> and{" "}
-            <strong>Next</strong>.
+            Open <strong>Pantry</strong>. Under <strong>Add an item</strong>,
+            enter a name and, if you like, a quantity and use-by date, then
+            choose <strong>Add item</strong>.
           </li>
           <li>
-            Narrow the list with <strong>Filters</strong>. Ticked boxes combine,
-            so a recipe must match every one; ticking two cuisines or two
-            courses usually finds nothing. Time and Steps take one choice, or{" "}
-            <strong>Any</strong>. <strong>Clear filters</strong> resets them.
+            Use short, general names. An item counts when its name appears in a
+            recipe ingredient, so “onion” covers “red onion”, but “red onion”
+            doesn’t cover “onion”.
           </li>
           <li>
-            Select a recipe’s name to see its ingredients and steps.{" "}
-            <strong>Back to recipes</strong> returns you to the same results,
-            with your filters still set.
-          </li>
-          <li>
-            Choose <strong>Add to plan</strong> on a recipe card or recipe page
-            to put it in a meal plan.
+            Choose <strong>Edit</strong> to change an item or{" "}
+            <strong>Remove</strong> to take it out as you use it up.
           </li>
         </ol>
+        <p className="help-page_note">
+          Salt, pepper, water and oil always count as on hand, so you don’t need
+          to add them.
+        </p>
       </HelpSection>
 
       {/* Meal plans screen and the add-to-plan dialog */}
@@ -124,35 +121,38 @@ function HelpPage() {
         </p>
       </HelpSection>
 
-      {/* Pantry screen */}
-      <HelpSection id="help-pantry">
+      {/* Recipes screen */}
+      <HelpSection id="help-recipes">
         <ol className="help-page_steps">
           <li>
-            Open <strong>Pantry</strong>. Under <strong>Add an item</strong>,
-            enter a name and, if you like, a quantity and use-by date, then
-            choose <strong>Add item</strong>.
+            Open <strong>All Recipes</strong>. Type part of a recipe name under{" "}
+            <strong>Search by name</strong> and choose <strong>Search</strong>,
+            or page through all recipes with <strong>Previous</strong> and{" "}
+            <strong>Next</strong>.
           </li>
           <li>
-            Use short, general names. An item counts when its name appears in a
-            recipe ingredient, so “onion” covers “red onion”, but “red onion”
-            doesn’t cover “onion”.
+            Narrow the list with <strong>Filters</strong>. Ticked boxes combine,
+            so a recipe must match every one; ticking two cuisines or two
+            courses usually finds nothing. Time and Steps take one choice, or{" "}
+            <strong>Any</strong>. <strong>Clear filters</strong> resets them.
           </li>
           <li>
-            Choose <strong>Edit</strong> to change an item or{" "}
-            <strong>Remove</strong> to take it out as you use it up.
+            Select a recipe’s name to see its ingredients and steps.{" "}
+            <strong>All recipes</strong> at the top returns you to the same results,
+            with your filters still set.
+          </li>
+          <li>
+            Choose <strong>Add to plan</strong> on a recipe card or recipe page
+            to put it in a meal plan.
           </li>
         </ol>
-        <p className="help-page_note">
-          Salt, pepper, water and oil always count as on hand, so you don’t need
-          to add them.
-        </p>
       </HelpSection>
 
       {/* Cook from pantry screen */}
       <HelpSection id="help-cook">
         <ol className="help-page_steps">
           <li>
-            Open <strong>Cook from pantry</strong>. Recipes missing the fewest
+            Open <strong>Recipes from pantry</strong>. Recipes missing the fewest
             ingredients come first. Each card lists what’s missing, or says you
             have everything.
           </li>
@@ -166,7 +166,7 @@ function HelpPage() {
           </li>
           <li>
             Open a recipe or choose <strong>Add to plan</strong>, as on Recipes.{" "}
-            <strong>Back to recipes</strong> returns you to these results.
+            <strong>Recipes from pantry</strong> at the top returns you to these results.
           </li>
         </ol>
       </HelpSection>
@@ -190,7 +190,7 @@ function HelpPage() {
           Give pantry items the <strong>Use by</strong> date from the package.
           Items due within {SOON_DAYS} days are marked “Use soon”, and items
           past their date are marked “Expired”, with a count at the top of the
-          pantry. <strong>Cook from pantry</strong> ranks recipes that use
+          pantry. <strong>Recipes from pantry</strong> ranks recipes that use
           soon-to-expire items higher and labels them “Uses N items expiring
           soon”.
         </p>

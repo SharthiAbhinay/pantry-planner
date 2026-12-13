@@ -6,7 +6,7 @@ import Breadcrumbs from "../Breadcrumbs/Breadcrumbs.jsx";
 import "./RecipeDetail.css";
 
 // One recipe with its ingredients and steps
-function RecipeDetail({ recipeId, onBack, onAddToPlan }) {
+function RecipeDetail({ recipeId, onBack, onAddToPlan, backLabel = "All recipes" }) {
   const [response, setResponse] = useState({
     id: null,
     recipe: null,
@@ -39,7 +39,7 @@ function RecipeDetail({ recipeId, onBack, onAddToPlan }) {
     <article className="recipe-detail">
       <Breadcrumbs
         items={[
-          { label: "All recipes", onSelect: onBack },
+          { label: backLabel, onSelect: onBack },
           { label: recipe ? titleCase(recipe.name) : "Recipe" },
         ]}
       />
@@ -109,6 +109,7 @@ RecipeDetail.propTypes = {
   recipeId: PropTypes.string.isRequired,
   onBack: PropTypes.func.isRequired,
   onAddToPlan: PropTypes.func,
+  backLabel: PropTypes.string,
 };
 
 export default RecipeDetail;
