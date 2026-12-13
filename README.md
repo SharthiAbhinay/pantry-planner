@@ -37,12 +37,13 @@ what you already have, so food gets used before it goes bad.
 | Feature | What it does |
 |---|---|
 | Accounts | Register and log in with a username and password (Passport, local strategy, with sessions) |
-| Recipe browser | Search by name and filter by diet, cooking time, steps, course, and cuisine, with pagination |
+| Home page and navigation | The home page walks through the app in order: stock your pantry, start a meal plan, add recipes, make a grocery list. The nav follows the same order, with both recipe pages under a Recipes menu. Breadcrumbs lead back to the previous page. |
+| Recipe browser | Search by name and filter by diet, cooking time, steps, course, and cuisine, with pagination. Quick filters for vegetarian, vegan, and under 30 minutes. One recipe per row, with a course icon. |
 | Weekly meal planner | Assign recipes to breakfast, lunch, and dinner for each day of the week |
 | Reuse suggestions | Recipes that share at least two ingredients with meals already in the plan, so leftovers get used |
 | Pantry | Add, edit, and remove what you have, with optional quantities and use-by dates. Expired and use-soon items are flagged. |
-| Cook from your pantry | Recipes ranked by fewest missing ingredients. Among equals, recipes that use soon-to-expire items come first. |
-| Grocery lists | Made from chosen recipes, leaving out pantry items and staples. Check items off, edit them, or add your own. |
+| Recipes from your pantry | Recipes ranked by fewest missing ingredients, in the same row layout as the recipe browser. Among equals, recipes that use soon-to-expire items come first. |
+| Grocery lists | Made from a meal plan, leaving out pantry items and staples. Check items off, edit them, or add your own. |
 
 ## Tech stack
 
@@ -138,6 +139,8 @@ docs/        design document, wireframes, and screenshot
 - **Recipes have ingredient names but no quantities,** so grocery list
   quantities are left for you to fill in.
 - **Staples** like salt, pepper, water, and oil are treated as always on hand.
+  They also match by substring, so "red bell pepper" and "sesame oil" count
+  as on hand too.
 
 ## Design document
 
