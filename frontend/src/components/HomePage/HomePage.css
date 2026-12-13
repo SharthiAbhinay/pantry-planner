@@ -1,3 +1,4 @@
+/* Page container */
 .home {
   max-width: 60rem;
 }
@@ -7,26 +8,51 @@
 }
 
 .home_intro {
-  margin: 0 0 1.5rem;
+  margin: 0 0 2rem;
   max-width: 40rem;
+  color: #4a4a44; /* softer than body text so the cards stand out */
 }
 
+/* Steps: 1 column on phones, 2 on tablets, 4 in a row on wide screens */
 .home_steps {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 40rem) {
+  .home_steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* One card per step */
 .home_step {
+  position: relative; /* anchors the arrow between cards */
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid #d6d6cc;
-  border-radius: 6px;
+  gap: 0.75rem; /* more room between title and text */
+  padding: 1.75rem 1.5rem 1.5rem; /* add room inside each card */
+  background: #ffffff;
+  border-top: 4px solid #2f5a27; /* nav green accent */
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgba(31, 31, 28, 0.06),
+    0 4px 12px rgba(31, 31, 28, 0.06);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Lift slightly on hover */
+.home_step:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 4px rgba(31, 31, 28, 0.08),
+    0 8px 20px rgba(31, 31, 28, 0.08);
 }
 
 .home_step-title,
@@ -35,10 +61,75 @@
 }
 
 .home_step-title {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
 }
 
-.home_step-button {
+.home_step-text {
+  font-size: 0.95rem;
+  color: #4a4a44;
+}
+
+/* Buttons sit at the bottom of every card and stack in step 3 */
+.home_step-actions {
   margin-top: auto;
-  align-self: flex-start;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Main action: solid green, full width */
+.home_step-button {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2f5a27;
+  border: 2px solid #2f5a27;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.home_step-button:hover {
+  background: #244620; /* a shade darker */
+  border-color: #244620;
+}
+
+/* Clear focus ring for keyboard users */
+.home_step-button:focus-visible {
+  outline: 3px solid #9cc08f;
+  outline-offset: 2px;
+}
+
+/* Alternative action: same green as the main button, but smaller */
+.home_step-button-secondary {
+  padding: 0.35rem 0.75rem; /* shorter than the main button */
+  font-size: 0.85rem; /* smaller text keeps the label on one line */
+}
+
+/* Wide screens: 4 in a row, with an arrow between cards to show order */
+@media (min-width: 64rem) {
+  .home_steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; /* room for the arrows */
+  }
+
+  /* Taller cards when all four are in one row */
+  .home_step {
+    min-height: 24rem;
+  }
+
+  .home_step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    right: -1.6rem; /* centered in the gap */
+    transform: translateY(-50%);
+    font-size: 1.25rem;
+    color: #2f5a27;
+    pointer-events: none; /* decorative only */
+  }
 }
