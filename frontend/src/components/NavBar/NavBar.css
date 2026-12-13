@@ -37,7 +37,9 @@
   color: #ffffff;
 }
 
-.navbar_link[aria-current="page"] {
+/* Current screen, or a menu that contains it */
+.navbar_link[aria-current="page"],
+.navbar_link-active {
   background: #ffffff;
   color: #2f5a27;
   font-weight: 600;
@@ -67,4 +69,63 @@
 
 .navbar_logout:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+
+/* Anchor for the dropdown list */
+.navbar_menu {
+  position: relative;
+}
+
+/* Chevron after the menu label */
+.navbar_caret {
+  width: 0.8em; /* scales with the label's text */
+  height: 0.8em;
+  margin-left: 0.3em; /* gap after the label */
+  vertical-align: -0.05em; /* line up with the text's middle */
+  transition: transform 0.15s ease;
+}
+
+/* Point up while the menu is open */
+.navbar_link[aria-expanded="true"] .navbar_caret {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel under the menu button */
+.navbar_dropdown {
+  position: absolute;
+  top: calc(100% + 0.35rem); /* just below the button */
+  left: 0;
+  z-index: 10; /* above page content */
+  min-width: 12rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(31, 31, 28, 0.18);
+}
+
+/* One option in the dropdown */
+.navbar_dropdown-link {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #1f1f1c;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navbar_dropdown-link:hover {
+  background: #e8f1e4; /* light green */
+}
+
+/* The screen you're on */
+.navbar_dropdown-link[aria-current="page"] {
+  background: #e8f1e4;
+  color: #2f5a27;
+  font-weight: 600;
 }

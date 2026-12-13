@@ -11,18 +11,27 @@ import PantrySearch from "../PantrySearch/PantrySearch.jsx";
 import GroceryListIndex from "../GroceryListIndex/GroceryListIndex.jsx";
 import HelpPage from "../HelpPage/HelpPage.jsx";
 
-// The screens in the nav, in the same order as the home page flow.
-// Guests can open the ones that don't require login; the rest send them
-// to log in first.
+// The nav, in the same order as the home page flow. An entry with `items`
+// is a dropdown menu; the rest are single screens. Guests can open screens
+// that don't require login; the rest send them to log in first.
 const VIEWS = [
   { id: "home", label: "Home", requiresLogin: false },
   { id: "pantry", label: "Pantry", requiresLogin: true }, // step 1
   { id: "plans", label: "Meal plans", requiresLogin: true }, // step 2
-  { id: "recipes", label: "All recipes", requiresLogin: false }, // step 3, option A
-  { id: "pantry-search", label: "Recipes from pantry", requiresLogin: true }, // step 3, option B
+  {
+    id: "recipes-menu", // menu only, not a screen
+    label: "Recipes", // step 3
+    items: [
+      { id: "recipes", label: "All recipes", requiresLogin: false }, // option A
+      { id: "pantry-search", label: "Recipes from pantry", requiresLogin: true }, // option B
+    ],
+  },
   { id: "grocery", label: "Grocery lists", requiresLogin: true }, // step 4
   { id: "help", label: "How to use", requiresLogin: false },
 ];
+
+// Every screen in one flat list, so menu items can be looked up by id
+const ALL_VIEWS = VIEWS.flatMap((view) => view.items ?? [view]);
 
 const DEFAULT_TAGLINE = "Plan your week from what you already have.";
 
@@ -54,7 +63,7 @@ function App() {
   // Guests who open a member-only screen are asked to log in first,
   // then taken straight to that screen
   function navigate(viewId) {
-    const target = VIEWS.find((v) => v.id === viewId);
+    const target = ALL_VIEWS.find((v) => v.id === viewId); // includes menu items
     if (target?.requiresLogin && !user) {
       showLogin(
         viewId,
