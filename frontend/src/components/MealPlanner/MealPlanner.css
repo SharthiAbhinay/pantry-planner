@@ -71,6 +71,12 @@
   width: 100%;
   min-width: 48rem;
   border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* The meal-name column (Breakfast, Lunch, Dinner) */
+.meal-planner_grid th:first-child {
+  width: 7rem;
 }
 
 .meal-planner_grid th,
@@ -101,6 +107,7 @@
 .meal-planner_recipe {
   font-size: 0.9rem;
   text-transform: capitalize;
+  overflow-wrap: anywhere;
 }
 
 .meal-planner_remove {
