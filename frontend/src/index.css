@@ -1,7 +1,9 @@
 /* The app's two typefaces, defined once and reused everywhere.*/
 :root {
-  --font-heading: "Libre Baskerville", Georgia, "Times New Roman", serif; /* serif for titles and names */
-  --font-body: "Libre Franklin", system-ui, "Segoe UI", Roboto, sans-serif; /* sans for UI text */
+  --font-heading:
+    "Libre Baskerville", Georgia, "Times New Roman", serif; /* serif for titles and names */
+  --font-body:
+    "Libre Franklin", system-ui, "Segoe UI", Roboto, sans-serif; /* sans for UI text */
 }
 
 *,
