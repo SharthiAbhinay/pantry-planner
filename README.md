@@ -3,7 +3,7 @@
 Plan meals from what you already have, use up what you buy, and make grocery
 lists for only what you still need.
 
-**Live app:** https://pantry-planner-pbyg.onrender.com
+**Live app:** https://pantry-planner-final.onrender.com
 
 The app runs on Render's free tier, so the first load after a while can take
 up to a minute while the server wakes up.
@@ -81,8 +81,8 @@ verified, so the app labels them "tagged."
 **You need:** Node.js 22+ and MongoDB running locally.
 
 ```bash
-git clone https://github.com/desairajviii/pantry-planner.git
-cd pantry-planner
+git clone -b final-project --single-branch https://github.com/desairajviii/pantry-planner.git pantry-planner-final
+cd pantry-planner-final
 
 # Backend
 cd backend
