@@ -45,6 +45,26 @@ what you already have, so food gets used before it goes bad.
 | Recipes from your pantry | Recipes ranked by fewest missing ingredients, in the same row layout as the recipe browser. Among equals, recipes that use soon-to-expire items come first. |
 | Grocery lists | Made from a meal plan, leaving out pantry items and staples. Check items off, edit them, or add your own. |
 
+## Design, accessibility, and usability
+
+For the final project we ran a usability study and redesigned the app based on it.
+
+- **Usability study:** each of us ran 3 recorded sessions (6 participants in
+  total). Fixes that came from it include a public home page that walks through
+  the app's flow, browsing recipes without an account, creating a meal plan from
+  the Add to plan dialog, quick filters, one recipe per row with course icons,
+  a clear confirmation after adding a meal, and breadcrumbs.
+- **Typography:** Libre Baskerville for headings and Libre Franklin for body
+  text, labels, and buttons: a serif and sans-serif contrast pairing loaded
+  from Google Fonts.
+- **Color:** one shared palette of CSS variables in `frontend/src/index.css`.
+  Green is used for every approve action (Save, Add, Create), red only for
+  Delete and Remove, and amber for pantry items to use soon.
+- **Accessibility:** the whole app works with only the keyboard (Tab, Enter,
+  Space, and Esc) with a visible focus outline, and the screens pass
+  Lighthouse's accessibility audit with no failed checks.
+
+
 ## Tech stack
 
 - **Frontend:** React with Hooks (built with Vite), `fetch`, PropTypes
