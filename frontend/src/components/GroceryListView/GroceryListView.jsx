@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { getGroceryList, updateGroceryList } from "../../api/groceryLists.js";
 import GroceryItem from "../GroceryItem/GroceryItem.jsx";
@@ -24,6 +24,7 @@ function GroceryListView({ listId, onBack, trail = [] }) {
   const [form, setForm] = useState(EMPTY_FORM); // add-item fields
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false); // PUT is in progress
+  const addNameRef = useRef(null); // the add-item Name input, target of the top link
 
   // Load the list and fill the rename field
   useEffect(() => {
@@ -103,6 +104,19 @@ function GroceryListView({ listId, onBack, trail = [] }) {
     }
   }
 
+  // Scroll down to the add-item box and focus its Name field
+  function jumpToAdd() {
+    const input = addNameRef.current;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches; // respect the OS "reduce motion" setting
+    input.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth", // jump instantly if motion is reduced
+      block: "center", // land with the box mid-screen, not hidden under the top
+    });
+    input.focus({ preventScroll: true }); // focus without a second, sudden scroll
+  }
+
   const checkedCount = list?.items.filter((item) => item.checked).length ?? 0;
 
   return (
@@ -132,24 +146,42 @@ function GroceryListView({ listId, onBack, trail = [] }) {
             {checkedCount} of {list.items.length} items checked off
           </p>
 
-          <form className="grocery-list-view_fields" onSubmit={handleRename}>
-            <label htmlFor="grocery-list-name">List name</label>
-            <input
-              id="grocery-list-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              maxLength={100}
-            />
-            <button type="submit" disabled={saving}>
-              Rename
+          {/* rename form on the left, shortcut to the add box on the right */}
+          <div className="grocery-list-view_toolbar">
+            <form className="grocery-list-view_fields" onSubmit={handleRename}>
+              <label htmlFor="grocery-list-name">List name</label>
+              <input
+                id="grocery-list-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                maxLength={100}
+              />
+              <button type="submit" disabled={saving}>
+                Rename
+              </button>
+            </form>
+            <button
+              type="button"
+              className="grocery-list-view_jump"
+              onClick={jumpToAdd}
+            >
+              + Add item to list
             </button>
-          </form>
+          </div>
+
           {nameError && (
             <p className="grocery-list-view_error" role="alert">
               {nameError}
             </p>
           )}
+
+          {/* what generation leaves out, shown up front so users know to check */}
+          <p className="grocery-list-view_hint">
+            Ingredients covered by your pantry or by salt, pepper, water and oil
+            are left off. Matching is by name, so an item you need can
+            occasionally be skipped.
+          </p>
 
           <p className="grocery-list-view_status" aria-live="polite">
             {saving ? "Saving…" : ""}
@@ -174,17 +206,12 @@ function GroceryListView({ listId, onBack, trail = [] }) {
             </ul>
           )}
 
-          <p className="grocery-list-view_hint">
-            Ingredients covered by your pantry or by salt, pepper, water and oil
-            are left off. Matching is by name, so an item you need can
-            occasionally be skipped. Add it below if so.
-          </p>
-
           <form className="grocery-list-view_add" onSubmit={handleAdd}>
             <h2 className="grocery-list-view_form-title">Add an item</h2>
             <div className="grocery-list-view_fields">
               <label htmlFor="grocery-add-name">Name</label>
               <input
+                ref={addNameRef}
                 id="grocery-add-name"
                 name="name"
                 value={form.name}

@@ -10,6 +10,37 @@
   color: #5c5c55;
 }
 
+/* <div> – rename form on the left, "+ Add item" on the right */
+.grocery-list-view_toolbar {
+  display: flex;
+  flex-wrap: wrap; /* the link drops below the form on narrow screens */
+  align-items: center; /* lines the link up with the List name row */
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+/* "+ Add item to list" – small text link, not a full button */
+.grocery-list-view_jump {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: #2f5a27;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.grocery-list-view_jump:hover {
+  background: #e8f1e4; /* light green, like other hovers */
+}
+
+.grocery-list-view_jump:focus-visible {
+  outline: 3px solid #9cc08f;
+  outline-offset: 2px;
+}
+
 /* <form>/<div> – rename row and add-item row
  labels, inputs and button wrap together */
 .grocery-list-view_fields {
@@ -82,13 +113,14 @@
 
 /* <p> – note what generation leaves out */
 .grocery-list-view_hint {
-  margin: 1rem 0;
+  margin: 0.75rem 0 0;
   color: #5c5c55;
   font-size: 0.9rem;
 }
 
 /* <form> – "Add an item" box */
 .grocery-list-view_add {
+  margin-top: 1.5rem;
   padding: 1rem;
   border: 1px solid #dcdcd4;
   border-radius: 8px;
