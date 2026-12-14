@@ -1,3 +1,9 @@
+/* The app's two typefaces, defined once and reused everywhere.*/
+:root {
+  --font-heading: "Libre Baskerville", Georgia, "Times New Roman", serif; /* serif for titles and names */
+  --font-body: "Libre Franklin", system-ui, "Segoe UI", Roboto, sans-serif; /* sans for UI text */
+}
+
 *,
 *::before,
 *::after {
@@ -6,13 +12,20 @@
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   color: #1f1f1c;
   background: #f6f6f1;
+}
+
+/* All headings use the serif, which contrasts with the sans body text.
+   Covers page titles, section titles and the h3 names on recipe, pantry, plan and list rows.
+   The recipe name button inside h3 picks this up through its "font: inherit" */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
 }
