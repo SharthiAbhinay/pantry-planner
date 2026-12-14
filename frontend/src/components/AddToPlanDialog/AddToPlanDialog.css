@@ -29,31 +29,31 @@
 
 .add-to-plan_form select {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .add-to-plan_status {
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .add-to-plan_warning {
   margin: 0.4rem 0 0;
-  color: #8a4b12;
+  color: var(--color-warning);
   font-size: 0.9rem;
 }
 
 .add-to-plan_error {
   margin: 0.4rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
 .add-to-plan_saved {
   margin: 0.4rem 0 0;
-  color: #2f5a27;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -63,10 +63,10 @@
 
 .add-to-plan_buttons button {
   padding: 0.5rem 1rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -81,7 +81,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;

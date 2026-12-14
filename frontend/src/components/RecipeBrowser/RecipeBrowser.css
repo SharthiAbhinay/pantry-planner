@@ -18,7 +18,7 @@
   flex: 1 1 16rem;
   max-width: 24rem;
   padding: 0.5rem 0.65rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -26,17 +26,17 @@
 .recipe-browser_search button,
 .recipe-browser_pager button {
   padding: 0.5rem 1rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
 
 .recipe-browser_pager button {
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
 }
 
 .recipe-browser_pager button:disabled {
@@ -59,18 +59,18 @@
 
 .recipe-browser_count {
   margin: 0 0 0.75rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .recipe-browser_empty {
   padding: 1rem;
-  border: 1px dashed #b5b5aa;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 8px;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .recipe-browser_error {
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -100,7 +100,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;

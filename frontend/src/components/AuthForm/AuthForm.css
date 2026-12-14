@@ -1,8 +1,8 @@
 .auth-form {
   padding: 1.5rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .auth-form_title {
@@ -22,20 +22,20 @@
 
 .auth-form_fields input {
   padding: 0.5rem 0.65rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
 
 .auth-form_hint {
   margin: 0.25rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
 .auth-form_error {
   margin: 0.25rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -44,8 +44,8 @@
   padding: 0.6rem 1rem;
   border: 0;
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -58,14 +58,14 @@
 
 .auth-form_switch {
   margin: 1rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .auth-form_switch-button {
   padding: 0;
   border: 0;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;

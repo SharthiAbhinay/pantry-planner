@@ -3,9 +3,9 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* Course icon in a soft tile */
@@ -17,7 +17,7 @@
   width: 3rem;
   height: 3rem;
   border-radius: 8px;
-  background: #e8f1e4;
+  background: var(--color-primary-tint);
   font-size: 1.6rem;
   line-height: 1;
 }
@@ -79,7 +79,7 @@
 
 .recipe-card_meta {
   margin: 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -95,33 +95,33 @@
 .recipe-card_badge {
   padding: 0.1rem 0.55rem;
   border-radius: 999px;
-  background: #e8f1e4;
-  color: #2f5a27;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
   font-size: 0.8rem;
 }
 
 .recipe-card_missing {
   margin: 0;
-  color: #8a4b12;
+  color: var(--color-warning);
   font-size: 0.9rem;
 }
 
 .recipe-card_missing--none {
-  color: #2f5a27;
+  color: var(--color-primary);
 }
 
 .recipe-card_add {
   align-self: flex-start;
   margin-top: auto;
   padding: 0.4rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
 
 .recipe-card_add:hover {
-  background: #244620;
+  background: var(--color-primary-hover);
 }

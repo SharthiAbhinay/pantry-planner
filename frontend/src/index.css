@@ -1,9 +1,37 @@
-/* The app's two typefaces, defined once and reused everywhere.*/
+/* The app's design tokens, defined once and reused everywhere. */
 :root {
+  /* Typefaces */
   --font-heading:
     "Libre Baskerville", Georgia, "Times New Roman", serif; /* serif for titles and names */
   --font-body:
     "Libre Franklin", system-ui, "Segoe UI", Roboto, sans-serif; /* sans for UI text */
+
+  /* Color palette: greens for fresh food and "go", one red for anything
+     destructive. Approve buttons (Save, Add, Create) always use
+     --color-primary; Delete and Remove always use --color-danger. */
+  --color-primary: #2f5a27;
+  --color-primary-hover: #244620;
+  --color-primary-tint: #e8f1e4;
+  --color-primary-soft: #e3ecdf;
+  --color-primary-light: #9cc08f;
+
+  --color-danger: #a3261c;
+  --color-danger-tint: #fbe5e2;
+
+  --color-warning: #8a4b12;
+  --color-warning-dark: #7a4f0f;
+  --color-warning-accent: #b7791f;
+  --color-warning-tint: #fdf3dc;
+
+  --color-text: #1f1f1c;
+  --color-text-muted: #5c5c55;
+  --color-text-soft: #4a4a44;
+  --color-text-faint: #a3a39a;
+
+  --color-bg: #f6f6f1;
+  --color-surface: #ffffff;
+  --color-border: #dcdcd4;
+  --color-border-strong: #b5b5aa;
 }
 
 *,
@@ -16,8 +44,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   line-height: 1.5;
-  color: #1f1f1c;
-  background: #f6f6f1;
+  color: var(--color-text);
+  background: var(--color-bg);
 }
 
 /* All headings use the serif, which contrasts with the sans body text.

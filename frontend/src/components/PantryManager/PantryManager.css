@@ -7,9 +7,9 @@
 .pantry-manager_form {
   margin-bottom: 1.5rem; /* space between the form and the list */
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <h2> – "Add an item" heading inside the form */
@@ -34,7 +34,7 @@
 /* name, quantity and date <input>s in the add form */
 .pantry-manager_fields input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -42,10 +42,10 @@
 /* "Add item" submit button – green fill */
 .pantry-manager_fields button {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer; /* hand cursor on hover */
 }
@@ -59,30 +59,32 @@
 /* <p role="alert"> – add error under the form or load error above the list */
 .pantry-manager_error {
   margin: 0.75rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
 /* <p> – "Loading pantry…" while the first request runs */
 .pantry-manager_status {
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <p> – message shown when the pantry has no items */
 .pantry-manager_empty {
   padding: 1rem;
-  border: 1px dashed #b5b5aa;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 8px;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <div role="status"> – expiry summary */
 .pantry-manager_summary {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
-  border-left: 4px solid #b7791f; /* amber bar */
+  border-left: 4px solid var(--color-warning-accent); /* amber bar */
   border-radius: 4px;
-  background: #fdf3dc; /* pale amber, matches the "Use soon" badge */
+  background: var(
+    --color-warning-tint
+  ); /* pale amber, matches the "Use soon" badge */
 }
 
 /* both <p>s in the summary – summary line and hint */
@@ -94,7 +96,7 @@
 /* <p> – "Expired items still count as in stock…" hint, shown only when items have expired */
 .pantry-manager_summary .pantry-manager_hint {
   margin-top: 0.25rem; /* small gap below summary line */
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-weight: 400;
   font-size: 0.9rem;
 }

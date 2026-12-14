@@ -1,20 +1,20 @@
 /* <li> – one pantry row (view or edit mode) */
 .pantry-item {
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-left-width: 4px;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <li> modifier – added when the item's use-by date is within SOON_DAYS */
 .pantry-item-soon {
-  border-left-color: #b7791f;
+  border-left-color: var(--color-warning-accent);
 }
 
 /* <li> modifier – added when the use-by date has passed */
 .pantry-item-expired {
-  border-left-color: #a3261c;
+  border-left-color: var(--color-danger);
 }
 
 /* <div> – view-mode layout: item details on the left, buttons on the right */
@@ -48,20 +48,20 @@
 
 /* badge colours for "Use soon" */
 .pantry-item_badge-soon {
-  background: #fdf3dc;
-  color: #7a4f0f;
+  background: var(--color-warning-tint);
+  color: var(--color-warning-dark);
 }
 
 /* badge colours for "Expired" */
 .pantry-item_badge-expired {
-  background: #fbe5e2;
-  color: #a3261c;
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
 }
 
 /* <p> – quantity and use-by date under the name */
 .pantry-item_meta {
   margin: 0.2rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -81,7 +81,7 @@
 /* name, quantity and date <input>s in the edit form */
 .pantry-item_form input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -95,10 +95,10 @@
 /* every button in the group – green filled style (Edit, Save) */
 .pantry-item_actions button {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer; /* hand cursor on hover */
 }
@@ -112,19 +112,19 @@
 /* Cancel button – green outline */
 .pantry-item_actions .pantry-item_secondary {
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
 }
 
 /* Remove button – red outline*/
 .pantry-item_actions .pantry-item_delete {
-  border-color: #a3261c;
+  border-color: var(--color-danger);
   background: none;
-  color: #a3261c;
+  color: var(--color-danger);
 }
 
 /* <p role="alert"> – save or delete error shown under the row */
 .pantry-item_error {
   margin: 0.75rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }

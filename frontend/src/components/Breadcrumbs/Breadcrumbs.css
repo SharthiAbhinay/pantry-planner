@@ -19,14 +19,14 @@
 
 .breadcrumbs_separator {
   margin: 0 0.5rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .breadcrumbs_link {
   padding: 0;
   border: 0;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -34,10 +34,10 @@
 }
 
 .breadcrumbs_link:focus-visible {
-  outline: 3px solid #2f5a27;
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 .breadcrumbs_current {
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }

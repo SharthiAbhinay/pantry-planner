@@ -1,7 +1,7 @@
 .app_status {
   padding: 2rem;
   text-align: center;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .app_auth {
@@ -16,11 +16,11 @@
 
 .app_tagline {
   margin: 0 0 1.5rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .app_error {
-  color: #a3261c;
+  color: var(--color-danger);
 }
 
 .app_main {

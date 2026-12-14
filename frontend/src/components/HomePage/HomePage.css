@@ -10,7 +10,9 @@
 .home_intro {
   margin: 0 0 2rem;
   max-width: 40rem;
-  color: #4a4a44; /* softer than body text so the cards stand out */
+  color: var(
+    --color-text-soft
+  ); /* softer than body text so the cards stand out */
 }
 
 /* Steps: 1 column on phones, 2 on tablets, 4 in a row on wide screens */
@@ -36,8 +38,8 @@
   flex-direction: column;
   gap: 0.75rem; /* more room between title and text */
   padding: 1.75rem 1.5rem 1.5rem; /* add room inside each card */
-  background: #ffffff;
-  border-top: 4px solid #2f5a27; /* nav green accent */
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-primary); /* nav green accent */
   border-radius: 10px;
   box-shadow:
     0 1px 2px rgba(31, 31, 28, 0.06),
@@ -67,7 +69,7 @@
 
 .home_step-text {
   font-size: 0.95rem;
-  color: #4a4a44;
+  color: var(--color-text-soft);
 }
 
 /* Buttons sit at the bottom of every card and stack in step 3 */
@@ -86,21 +88,21 @@
   font: inherit;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
-  background: #2f5a27;
-  border: 2px solid #2f5a27;
+  color: var(--color-surface);
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
   border-radius: 6px;
   cursor: pointer;
 }
 
 .home_step-button:hover {
-  background: #244620; /* a shade darker */
-  border-color: #244620;
+  background: var(--color-primary-hover); /* a shade darker */
+  border-color: var(--color-primary-hover);
 }
 
 /* Clear focus ring for keyboard users */
 .home_step-button:focus-visible {
-  outline: 3px solid #9cc08f;
+  outline: 3px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
@@ -129,7 +131,7 @@
     right: -1.6rem; /* centered in the gap */
     transform: translateY(-50%);
     font-size: 1.25rem;
-    color: #2f5a27;
+    color: var(--color-primary);
     pointer-events: none; /* decorative only */
   }
 }

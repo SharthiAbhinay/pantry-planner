@@ -1,14 +1,14 @@
 /* <li> – one grocery row (view/edit mode) */
 .grocery-item {
   padding: 0.75rem 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <li> modifier – fade checked-off items */
 .grocery-item-checked {
-  background: #f4f4ef;
+  background: var(--color-bg);
 }
 
 /* <div> – view-mode layout */
@@ -32,7 +32,7 @@
 .grocery-item_check input {
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: #2f5a27;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
@@ -44,14 +44,14 @@
 
 /* strike through and mute grocery item when checked off */
 .grocery-item-checked .grocery-item_name {
-  color: #5c5c55;
+  color: var(--color-text-muted);
   text-decoration: line-through;
 }
 
 /* <p> – quantity and source indented to line up under name */
 .grocery-item_meta {
   margin: 0.2rem 0 0 1.75rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -71,7 +71,7 @@
 /* name and quantity <input>s in the edit form */
 .grocery-item_form input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -85,10 +85,10 @@
 /* buttons – green fill */
 .grocery-item_actions button {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -103,19 +103,19 @@
 /* Cancel button – green outline */
 .grocery-item_actions .grocery-item_secondary {
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
 }
 
 /* Remove button – red outline */
 .grocery-item_actions .grocery-item_delete {
-  border-color: #a3261c;
+  border-color: var(--color-danger);
   background: none;
-  color: #a3261c;
+  color: var(--color-danger);
 }
 
 /* <p role="alert"> – save/remove error under the row */
 .grocery-item_error {
   margin: 0.5rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }

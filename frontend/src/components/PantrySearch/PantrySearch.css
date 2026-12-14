@@ -6,7 +6,7 @@
 /* Muted line under the heading explaining how results are ranked */
 .pantry-search_intro {
   margin: 0 0 1.25rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* Filters beside the results on wide screens, stacked on phones */
@@ -40,7 +40,7 @@
 /* Style select like the app's text inputs */
 .pantry-search_missing-cap select {
   padding: 0.4rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -48,20 +48,20 @@
 /* Muted result count */
 .pantry-search_count {
   margin: 0 0 0.75rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* Show dashed box when no recipes match */
 .pantry-search_empty {
   padding: 1rem;
-  border: 1px dashed #b5b5aa;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 8px;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* Red error message for failed filter or search requests */
 .pantry-search_error {
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -87,8 +87,8 @@
   margin: 0 0 -1px;
   padding: 0.15rem 0.6rem;
   border-radius: 6px 6px 0 0;
-  background: #fdf3dc;
-  color: #b7791f;
+  background: var(--color-warning-tint);
+  color: var(--color-warning-accent);
   font-size: 0.85rem;
   font-weight: 600;
 }

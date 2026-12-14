@@ -7,7 +7,7 @@
 /* <p> – "N of M items checked off" */
 .grocery-list-view_meta {
   margin: 0.2rem 0 1rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <div> – rename form on the left, "+ Add item" on the right */
@@ -25,7 +25,7 @@
   border: 1px solid transparent;
   border-radius: 6px;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -33,11 +33,11 @@
 }
 
 .grocery-list-view_jump:hover {
-  background: #e8f1e4; /* light green, like other hovers */
+  background: var(--color-primary-tint); /* light green, like other hovers */
 }
 
 .grocery-list-view_jump:focus-visible {
-  outline: 3px solid #9cc08f;
+  outline: 3px solid var(--color-primary-light);
   outline-offset: 2px;
 }
 
@@ -58,7 +58,7 @@
 /* <input>s in both forms */
 .grocery-list-view_fields input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -66,10 +66,10 @@
 /* Rename and Add item buttons – green fill */
 .grocery-list-view_fields button {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -84,22 +84,22 @@
 .grocery-list-view_status {
   min-height: 1.5em;
   margin: 0.5rem 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <p role="alert"> – load, rename or add error */
 .grocery-list-view_error {
   margin: 0.75rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
 /* <p> – shown when the pantry covered every ingredient */
 .grocery-list-view_empty {
   padding: 1rem;
-  border: 1px dashed #b5b5aa;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 8px;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <ul> – GroceryItem rows */
@@ -114,7 +114,7 @@
 /* <p> – note what generation leaves out */
 .grocery-list-view_hint {
   margin: 0.75rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -122,9 +122,9 @@
 .grocery-list-view_add {
   margin-top: 1.5rem;
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <h2> – "Add an item" heading */

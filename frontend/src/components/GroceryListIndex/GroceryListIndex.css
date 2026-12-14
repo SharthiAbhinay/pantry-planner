@@ -7,9 +7,9 @@
 .grocery-list-index_form {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <h2> – heading inside the form */
@@ -35,7 +35,7 @@
 .grocery-list-index_fields select,
 .grocery-list-index_fields input {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #b5b5aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   font: inherit;
 }
@@ -44,10 +44,10 @@
 .grocery-list-index_fields button,
 .grocery-list-index_actions button {
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -61,28 +61,28 @@
 /* <p> – explanation and "no meal plans" hints under the form */
 .grocery-list-index_hint {
   margin: 0.75rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
 /* <p role="alert"> – generate, load or delete error */
 .grocery-list-index_error {
   margin: 0.75rem 0 0;
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
 /* <p> – "Loading lists…" */
 .grocery-list-index_status {
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <p> – message when there are no lists */
 .grocery-list-index_empty {
   padding: 1rem;
-  border: 1px dashed #b5b5aa;
+  border: 1px dashed var(--color-border-strong);
   border-radius: 8px;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <ul> – the list of saved grocery lists */
@@ -102,9 +102,9 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <h3> – list name */
@@ -116,7 +116,7 @@
 /* <p> – created date and source plan */
 .grocery-list-index_meta {
   margin: 0.2rem 0 0;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -128,7 +128,7 @@
 
 /* Delete button – red outline */
 .grocery-list-index_actions .grocery-list-index_delete {
-  border-color: #a3261c;
+  border-color: var(--color-danger);
   background: none;
-  color: #a3261c;
+  color: var(--color-danger);
 }

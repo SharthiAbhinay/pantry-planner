@@ -1,7 +1,7 @@
 .reuse-suggestions {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #d6d6cc;
+  border-top: 1px solid var(--color-border);
 }
 
 .reuse-suggestions_title {
@@ -12,11 +12,11 @@
 .reuse-suggestions_intro,
 .reuse-suggestions_status {
   margin: 0 0 1rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .reuse-suggestions_error {
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -37,7 +37,7 @@
 
 .reuse-suggestions_shared {
   margin: 0;
-  color: #2f5a27;
+  color: var(--color-primary);
   font-size: 0.9rem;
   font-weight: 600;
 }

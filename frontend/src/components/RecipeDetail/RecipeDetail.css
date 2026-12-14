@@ -7,7 +7,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #2f5a27;
+  color: var(--color-primary);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -25,11 +25,11 @@
 .recipe-detail_meta,
 .recipe-detail_status {
   margin: 0 0 1rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 .recipe-detail_error {
-  color: #a3261c;
+  color: var(--color-danger);
   font-weight: 600;
 }
 
@@ -41,10 +41,10 @@
 .recipe-detail_add {
   margin-bottom: 1.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid #2f5a27;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -80,6 +80,6 @@
 
 .recipe-detail_source {
   margin-top: 2rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }

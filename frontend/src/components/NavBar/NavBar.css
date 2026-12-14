@@ -4,8 +4,8 @@
   align-items: center;
   gap: 0.75rem 1.5rem;
   padding: 0.75rem 1rem;
-  background: #2f5a27;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .navbar_brand {
@@ -28,21 +28,21 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: #e3ecdf;
+  color: var(--color-primary-soft);
   font: inherit;
   cursor: pointer;
 }
 
 .navbar_link:hover {
   background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 /* Current screen, or a menu that contains it */
 .navbar_link[aria-current="page"],
 .navbar_link-active {
-  background: #ffffff;
-  color: #2f5a27;
+  background: var(--color-surface);
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -55,15 +55,15 @@
 
 .navbar_username {
   font-size: 0.9rem;
-  color: #e3ecdf;
+  color: var(--color-primary-soft);
 }
 
 .navbar_logout {
   padding: 0.35rem 0.75rem;
-  border: 1px solid #e3ecdf;
+  border: 1px solid var(--color-primary-soft);
   border-radius: 6px;
   background: none;
-  color: #ffffff;
+  color: var(--color-surface);
   font: inherit;
   cursor: pointer;
 }
@@ -101,7 +101,7 @@
   margin: 0;
   padding: 0.35rem;
   list-style: none;
-  background: #ffffff;
+  background: var(--color-surface);
   border-radius: 8px;
   box-shadow: 0 6px 20px rgba(31, 31, 28, 0.18);
 }
@@ -114,19 +114,19 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: #1f1f1c;
+  color: var(--color-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
 .navbar_dropdown-link:hover {
-  background: #e8f1e4; /* light green */
+  background: var(--color-primary-tint); /* light green */
 }
 
 /* The screen you're on */
 .navbar_dropdown-link[aria-current="page"] {
-  background: #e8f1e4;
-  color: #2f5a27;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
   font-weight: 600;
 }

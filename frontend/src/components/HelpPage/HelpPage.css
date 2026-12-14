@@ -11,16 +11,16 @@
 /* <p> – intro under heading */
 .help-page_intro {
   margin: 0 0 1.5rem;
-  color: #5c5c55;
+  color: var(--color-text-muted);
 }
 
 /* <nav> – "On this page" box */
 .help-page_toc {
   margin-bottom: 1.5rem;
   padding: 1rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* <h2> – "On this page" heading */
@@ -41,7 +41,7 @@
 
 /* <a>s – section links and dataset link, green to match buttons */
 .help-page a {
-  color: #2f5a27;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
@@ -49,9 +49,9 @@
 .help-page_section {
   margin-bottom: 1.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #dcdcd4;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
   scroll-margin-top: 1rem;
 }
 
@@ -93,8 +93,8 @@
 /* <p> – caveat under steps*/
 .help-page_section .help-page_note {
   padding: 0.6rem 0.9rem;
-  border-left: 4px solid #b7791f; /* amber bar */
+  border-left: 4px solid var(--color-warning-accent); /* amber bar */
   border-radius: 4px;
-  background: #fdf3dc;
+  background: var(--color-warning-tint);
   font-size: 0.95rem;
 }
